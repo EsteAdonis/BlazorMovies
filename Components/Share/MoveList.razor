@@ -1,0 +1,22 @@
+<div>
+	@if (@Movies is null )
+	{
+		<Loading/>
+	}
+	else
+	{
+		@if(@Movies != null) {
+			@foreach(var Movie in Movies!)
+			{
+				<MovieDetail Movie="Movie"/>
+			}
+		}		
+	}
+
+
+</div>
+
+@code {
+	[Parameter] 
+	public required List<Movie>? Movies {get; set;}
+}
