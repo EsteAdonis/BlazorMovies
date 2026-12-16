@@ -1,0 +1,8 @@
+<p>Name: <b>@Movie?.Name</b></p>
+<p>Relase Date: <b>@Movie?.ReleaseDate.ToString("dd MMM yyyy")</b></p>
+
+
+@code {
+	[Parameter, EditorRequired]
+	public Movie? Movie {get; set;}
+}

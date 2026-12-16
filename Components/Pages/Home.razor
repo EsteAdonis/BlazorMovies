@@ -1,7 +1,36 @@
 ﻿@page "/"
+@attribute [StreamRendering]
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<h3>Movies in theaters</h3>
+<MoveList Movies="InTheaters" />
 
-Welcome to your new app.
+<h3>Upcoming releases</h3>
+<MoveList Movies="UpcomingReleases" />
+
+@code {
+	private List<Movie>? InTheaters {get; set;}
+	private List<Movie>? UpcomingReleases {get; set;}
+
+  protected override async Task OnInitializedAsync()
+  {
+		await Task.Delay(TimeSpan.FromSeconds(2));
+
+		Console.WriteLine("Elapsed Time ...");
+
+		InTheaters = new List<Movie>
+		{
+			new Movie { Id = 1,Name = "Captian America: Brave new World", ReleaseDate = new DateTime(2025, 2, 14)},
+			new Movie { Id = 2,Name = "Mission Imposible - Dead Reckoning Part Two", ReleaseDate = new DateTime(2025, 5, 23)},
+			new Movie { Id = 3,Name = "M3GAN 2 ", ReleaseDate = new DateTime(2026, 1, 6)}
+		};
+
+		UpcomingReleases = new List<Movie>
+		{
+			new Movie { Id = 1,Name = "Avangers: Secret Wars", ReleaseDate = new DateTime(2025, 2, 14)},
+			new Movie { Id = 2,Name = "The Batman - Part II", ReleaseDate = new DateTime(2025, 5, 23)},
+			new Movie { Id = 3,Name = "Dooms Day", ReleaseDate = new DateTime(2026, 1, 6)}
+		};
+	}
+}
