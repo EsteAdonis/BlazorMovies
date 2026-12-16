@@ -1,7 +1,10 @@
 ﻿@page "/"
 @attribute [StreamRendering]
+@rendermode InteractiveServer
 
 <PageTitle>Home</PageTitle>
+<BPButton id="mi-button" name="mi-button" class="p-3" OnClick="HandleClick" />
+<BPButton Text="Buttron 2" name="mi-button2" class="p-3" OnClick="@(() => HandleClick("Clicked on button 2"))" />
 
 <h3>Movies in theaters</h3>
 <MoveList Movies="InTheaters" />
@@ -13,11 +16,29 @@
 	private List<Movie>? InTheaters {get; set;}
 	private List<Movie>? UpcomingReleases {get; set;}
 
-  protected override async Task OnInitializedAsync()
-  {
-		await Task.Delay(TimeSpan.FromSeconds(2));
+	protected override async Task OnInitializedAsync()
+	{
+		@* await Task.Delay(TimeSpan.FromSeconds(2));
 
-		Console.WriteLine("Elapsed Time ...");
+		InTheaters = new List<Movie>
+		{
+			new Movie { Id = 1,Name = "Captian America: Brave new World", ReleaseDate = new DateTime(2025, 2, 14)},
+			new Movie { Id = 2,Name = "Mission Imposible - Dead Reckoning Part Two", ReleaseDate = new DateTime(2025, 5, 23)},
+			new Movie { Id = 3,Name = "M3GAN 2 ", ReleaseDate = new DateTime(2026, 1, 6)}
+		};
+
+		UpcomingReleases = new List<Movie>
+		{
+			new Movie { Id = 1,Name = "Avangers: Secret Wars", ReleaseDate = new DateTime(2025, 2, 14)},
+			new Movie { Id = 2,Name = "The Batman - Part II", ReleaseDate = new DateTime(2025, 5, 23)},
+			new Movie { Id = 3,Name = "Dooms Day", ReleaseDate = new DateTime(2026, 1, 6)}
+		}; *@
+	}
+
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		if (!firstRender) return;
+		await Task.Delay(TimeSpan.FromSeconds(2));
 
 		InTheaters = new List<Movie>
 		{
@@ -32,5 +53,10 @@
 			new Movie { Id = 2,Name = "The Batman - Part II", ReleaseDate = new DateTime(2025, 5, 23)},
 			new Movie { Id = 3,Name = "Dooms Day", ReleaseDate = new DateTime(2026, 1, 6)}
 		};
+		StateHasChanged();
 	}
+
+	private void HandleClick() => Console.WriteLine("Click from parent");
+	private void HandleClick(string message) => Console.WriteLine("Click from parent" + message);
+
 }

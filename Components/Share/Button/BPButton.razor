@@ -1,0 +1,50 @@
+<button
+	@attributes="ExtraAttributes"
+	type="@Type.ToString()"
+	class="@CSSClasses"
+	@* @onclick="EventClick" *@
+	@onclick="OnClick"	
+>@Text</button>
+
+@code {
+	[Parameter] public required string Text {get; set;} = "Send";
+	[Parameter] public bool Disabled {get; set;}
+	[Parameter] public ButtonTypes Type {get; set;} = ButtonTypes.Button;
+	[Parameter] public Variant Variant {get; set;} = Variant.Primary;
+	[Parameter] public Size Size {get; set;} = Size.Md;
+	[Parameter] public EventCallback OnClick {get; set;}
+	[Parameter(CaptureUnmatchedValues = true)]
+	public Dictionary<string, object>? ExtraAttributes {get; set;}
+
+	@* private void EventClick()
+	{
+		Console.WriteLine("Clicked");
+	} *@
+
+	private string CSSClasses
+	{
+		get
+		{
+			string[] classes = [
+				"btn",
+				Variant switch {
+					Variant.Primary => "btn-primary",
+					Variant.Secondary => "btn-secondary",
+					Variant.Success => "btn-success",
+					Variant.Warning => "btn-warning",
+					Variant.Error => "btn-Error",
+					_ => "btn-primary"			
+				},
+				Size switch {
+					Size.Xs => "btn-xs",
+					Size.Sm => "btn-sm",
+					Size.Md => "btn-md",
+					Size.Lg => "btn-lg",	
+					_ => "btn-md"														
+				}
+			];
+			return string.Join(" ", classes);
+		}
+	}
+}
+
