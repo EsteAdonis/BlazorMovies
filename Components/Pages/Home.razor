@@ -6,13 +6,22 @@
 <BPButton id="mi-button" name="mi-button" class="p-3" OnClick="HandleClick" />
 <BPButton Text="Buttron 2" name="mi-button2" class="p-3" OnClick="@(() => HandleClick("Clicked on button 2"))" />
 
-<h3>Movies in theaters</h3>
-<MoveList Movies="InTheaters" />
+<hr />
 
-<h3>Upcoming releases</h3>
-<MoveList Movies="UpcomingReleases" />
+<input type="checkbox" @onchange="@(() => ShowMovies = !ShowMovies)" checked="true" /> Show Movies
+
+@if (ShowMovies) 
+{
+	<h3>Movies in theaters</h3>
+	<MoveList Movies="InTheaters" />
+
+	<h3>Upcoming releases</h3>
+	<MoveList Movies="UpcomingReleases" />
+}
 
 @code {
+	private bool ShowMovies = false;
+
 	private List<Movie>? InTheaters {get; set;}
 	private List<Movie>? UpcomingReleases {get; set;}
 

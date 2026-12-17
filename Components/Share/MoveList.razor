@@ -1,14 +1,15 @@
+@using System.Diagnostics
 <div>
-	@if (@Movies is null )
+    @if (@Movies is null )
 	{
 		<Loading/>
 	}
 	else
 	{
 		@if(@Movies != null) {
-			@foreach(var Movie in Movies!)
+			@foreach(var movie in movies!)
 			{
-				<MovieDetail Movie="Movie"/>
+				<MovieDetail @key="movie.Id" Movie="movie" DeleteMovie="DeleteMovie"/>
 			}
 		}		
 	}
@@ -17,6 +18,16 @@
 </div>
 
 @code {
-	[Parameter] 
+	[Parameter, EditorRequired] 
 	public required List<Movie>? Movies {get; set;}
+
+	private List<Movie>? movies {get; set;} = null;
+
+	protected override void OnInitialized() => movies = Movies;
+	protected override void OnParametersSet() => movies = Movies;
+
+	private void DeleteMovie(Movie Movie)
+	{
+		Movies!.Remove(Movie);
+	}
 }
