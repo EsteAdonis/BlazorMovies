@@ -1,36 +1,16 @@
-@using System.Diagnostics
-<div>
-  @if (@Movies is null )
-	{
-		@loading
-	}
-	else
-	{
-		@if(@Movies != null) {
-			@foreach(var movie in movies!)
-			{
-				<MovieDetail @key="movie.Id" Movie="movie" DeleteMovie="DeleteMovie"/>
-			}
-		}		
-	}
-
-
-</div>
+<GenericList T="Movie" Items="Movies" Loading="Loading" NoRecords="NoRecords">
+	<MovieDetail @key="context.Id" Movie="context" DeleteMovie="DeleteMovie" />
+</GenericList>
 
 @code {
-	[Parameter, EditorRequired] 
-	public required List<Movie>? Movies {get; set;}
+	[Parameter, EditorRequired]
+	public List<Movie>? Movies { get; set; }
 
-	[Parameter] public RenderFragment? loading {get; set;} = @<Loading/>;
-	[Parameter] public RenderFragment? NoRecords {get; set;} = @<text>No Movies</text>;	
-
-	private List<Movie>? movies {get; set;} = null;
-
-	protected override void OnInitialized() => movies = Movies;
-	protected override void OnParametersSet() => movies = Movies;
+	[Parameter] public RenderFragment? Loading { get; set; } = @<Loading />;
+	[Parameter] public RenderFragment? NoRecords { get; set; } = @<text>No Movies</text>;
 
 	private void DeleteMovie(Movie Movie)
 	{
-		Movies!.Remove(Movie);
+		Movies?.Remove(Movie);
 	}
 }

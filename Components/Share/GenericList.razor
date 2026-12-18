@@ -1,0 +1,23 @@
+@typeparam T
+
+@if (Items is null)
+{
+	@Loading
+} else if (Items.Count == 0)
+{
+	@NoRecords
+}
+else
+{
+	foreach (var item in Items)
+	{
+		@ChildContent(item)
+	}
+}
+
+@code {
+	[Parameter, EditorRequired] public List<T>? Items { get; set; }
+	[Parameter] public RenderFragment? Loading {get; set;} = @<Loading/>;
+	[Parameter] public RenderFragment? NoRecords {get; set;} = @<text>No Movies</text>;
+	[Parameter, EditorRequired] public RenderFragment<T> ChildContent {get; set;} = default!;
+}

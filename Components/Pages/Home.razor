@@ -1,5 +1,6 @@
 ﻿@page "/"
 @attribute [StreamRendering]
+
 @rendermode InteractiveServer
 
 <PageTitle>Home</PageTitle>
@@ -15,11 +16,7 @@
 @if (ShowMovies) 
 {
 	<h3>Movies in theaters</h3>
-	<MoveList Movies="InTheaters">
-		<loading>
-			Loading movies in theather
-		</loading>
-	</MoveList>
+	<MoveList Movies="InTheaters"/>
 
 	<h3>Upcoming releases</h3>
 	<MoveList Movies="UpcomingReleases" />
