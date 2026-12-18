@@ -1,6 +1,9 @@
 <p>Name: <b>@Movie?.Name</b></p>
-<p>Relase Date: <b>@Movie?.ReleaseDate.ToString("dd MMM yyyy")</b></p>
-<BPButton Text ="Delete" OnClick="(() => DeleteMovie.InvokeAsync(Movie))" />
+<span>Relase Date: <b>@Movie?.ReleaseDate.ToString("dd MMM yyyy")</b></span>
+
+<BPButton Variant="Variant.Error" Size="Size.Sm" OnClick="(() => DeleteMovie.InvokeAsync(Movie))">
+	Delete
+</BPButton>
 
 
 @code {

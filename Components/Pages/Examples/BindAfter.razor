@@ -1,0 +1,51 @@
+@page "/bind-after"
+@rendermode InteractiveServer
+
+<h3>BindAfter</h3>
+
+<input @bind="search" @bind:after="Search" @bind:event="oninput" />
+
+@if (!string.IsNullOrEmpty(search))
+{
+	if (Loading)
+	{
+		<Loading/>
+	}
+	else
+	{
+		<p>Personas enconradas:</p>
+		<ul>
+			@foreach(var people in FoundPeople)
+			{
+				<li @key="people">@people</li>
+			}
+		</ul>
+	}
+}
+
+@code {
+	private string search = string.Empty;
+	private List<string> FoundPeople = [];
+	private bool Loading = false;
+
+	private async Task Search()
+	{
+		Loading = true;
+		var  people = new List<string>
+		{
+			"Adonis Ochoa",
+			"Dionisio Perez",
+			"Eris Ochoa",
+			"Atenea Perez"
+		};
+
+		await Task.Delay(TimeSpan.FromSeconds(1));
+
+		FoundPeople = people
+									.Where(p => 
+															  p.Contains(search, StringComparison.InvariantCultureIgnoreCase))
+									.ToList<string>();
+
+		Loading = false;
+	}
+}

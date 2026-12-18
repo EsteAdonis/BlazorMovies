@@ -1,0 +1,12 @@
+@page "/event-bind"
+@rendermode InteractiveServer
+
+<input @bind="value" @bind:event="oninput" />
+
+<p>
+	The values is: @value
+</p>
+
+@code {
+	string? value;
+}
