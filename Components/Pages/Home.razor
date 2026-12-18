@@ -4,16 +4,22 @@
 
 <PageTitle>Home</PageTitle>
 <BPButton id="mi-button" name="mi-button" class="p-3" OnClick="HandleClick" />
-<BPButton Text="Buttron 2" name="mi-button2" class="p-3" OnClick="@(() => HandleClick("Clicked on button 2"))" />
+<BPButton name="mi-button2" class="p-3" OnClick="@(() => HandleClick("Clicked on button 2"))">
+	Customize Text
+</BPButton>
 
 <hr />
 
-<input type="checkbox" @onchange="@(() => ShowMovies = !ShowMovies)" checked="true" /> Show Movies
+<input type="checkbox" @bind="ShowMovies" /> Show Movies
 
 @if (ShowMovies) 
 {
 	<h3>Movies in theaters</h3>
-	<MoveList Movies="InTheaters" />
+	<MoveList Movies="InTheaters">
+		<loading>
+			Loading movies in theather
+		</loading>
+	</MoveList>
 
 	<h3>Upcoming releases</h3>
 	<MoveList Movies="UpcomingReleases" />

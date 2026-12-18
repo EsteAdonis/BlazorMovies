@@ -1,0 +1,18 @@
+@page "/bind-set-get"
+@rendermode InteractiveServer
+
+<input @bind:get="value" @bind:set="SetAsync!" @bind:event="oninput" />
+
+<p>
+	The values is: @value
+</p>
+
+@code {
+	string? value = string.Empty;
+
+	private Task SetAsync(string value) 
+	{
+		value.ToUpper();
+		return Task.CompletedTask;
+	}
+}

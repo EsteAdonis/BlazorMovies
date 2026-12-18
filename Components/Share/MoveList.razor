@@ -1,8 +1,8 @@
 @using System.Diagnostics
 <div>
-    @if (@Movies is null )
+  @if (@Movies is null )
 	{
-		<Loading/>
+		@loading
 	}
 	else
 	{
@@ -20,6 +20,9 @@
 @code {
 	[Parameter, EditorRequired] 
 	public required List<Movie>? Movies {get; set;}
+
+	[Parameter] public RenderFragment? loading {get; set;} = @<Loading/>;
+	[Parameter] public RenderFragment? NoRecords {get; set;} = @<text>No Movies</text>;	
 
 	private List<Movie>? movies {get; set;} = null;
 
