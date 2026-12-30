@@ -1,5 +1,6 @@
 using BlazorMovies.Components;
 using BlazorMovies.DI;
+using BlazorMovies.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,8 @@ builder.Services.AddRazorComponents()
 builder.Services.AddTransient<TransientService>();
 builder.Services.AddSingleton<SingletonService>();
 builder.Services.AddScoped<ScopeService>();
+
+builder.Services.AddScoped<IMoveService, MovieServiceInMemory>();
 
 var app = builder.Build();
 
