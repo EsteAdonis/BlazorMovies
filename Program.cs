@@ -1,10 +1,15 @@
 using BlazorMovies.Components;
+using BlazorMovies.DI;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
-		.AddInteractiveServerComponents();
+							  .AddInteractiveServerComponents();
+
+builder.Services.AddTransient<TransientService>();
+builder.Services.AddSingleton<SingletonService>();
+builder.Services.AddScoped<ScopeService>();
 
 var app = builder.Build();
 
