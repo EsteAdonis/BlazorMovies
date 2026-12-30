@@ -1,5 +1,6 @@
+@using System.Reflection.Metadata.Ecma335
 <GenericList T="Movie" Items="Movies" Loading="Loading" NoRecords="NoRecords">
-	<MovieDetail @key="context.Id" Movie="context" DeleteMovie="DeleteMovie" />
+    <MovieDetail @key="context.Id" Movie="context" DeleteMovie="DeleteMovie" />
 </GenericList>
 
 @code {
@@ -9,8 +10,44 @@
 	[Parameter] public RenderFragment? Loading { get; set; } = @<Loading />;
 	[Parameter] public RenderFragment? NoRecords { get; set; } = @<text>No Movies</text>;
 
+	private bool shouldRender = true;
+	private int beforeAmountMovies = -1;
+
 	private void DeleteMovie(Movie Movie)
 	{
+		shouldRender = true;
 		Movies?.Remove(Movie);
+		beforeAmountMovies = Movies!.Count;
+  }
+
+	@* component lifecycle *@
+
+	protected override void OnParametersSet() => Console.WriteLine("OnParameterSet");
+	protected override void OnAfterRender(bool firstRender) => Console.WriteLine($"OnAfterRender => {firstRender}");
+
+	protected override void OnInitialized() 
+	{
+		Console.WriteLine("OnInitialezed");
+		beforeAmountMovies = Movies!.Count;
+	}
+
+	protected override bool ShouldRender() {
+		Console.WriteLine("ShouldRender");
+		return shouldRender;
+	}
+
+	protected override Task OnParametersSetAsync()
+	{
+		Console.WriteLine("OnParametersSetAsync");
+		shouldRender = false;
+
+		if (beforeAmountMovies != Movies!.Count)
+		{
+			shouldRender = true;
+			beforeAmountMovies = Movies!.Count;
+		}
+
+      return base.OnParametersSetAsync();
+    }
 	}
 }
