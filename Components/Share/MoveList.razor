@@ -1,4 +1,6 @@
-@using System.Reflection.Metadata.Ecma335
+@using BlazorMovies.Utilities
+@inject IJSRuntime JS
+
 <GenericList T="Movie" Items="Movies" Loading="Loading" NoRecords="NoRecords">
     <MovieDetail @key="context.Id" Movie="context" DeleteMovie="DeleteMovie" />
 </GenericList>
@@ -13,12 +15,25 @@
 	private bool shouldRender = true;
 	private int beforeAmountMovies = -1;
 
-	private void DeleteMovie(Movie Movie)
+	private async Task DeleteMovie(Movie Movie)
 	{
-		shouldRender = true;
-		Movies?.Remove(Movie);
-		beforeAmountMovies = Movies!.Count;
-  }
+		try 
+		{
+			var message = $"Do you want to delete the {Movie.Name} movie?";
+			var confirm = await JS.Confirm(message);
+			
+			if (confirm)
+			{
+				shouldRender = true;
+				Movies?.Remove(Movie);
+				beforeAmountMovies = Movies!.Count;
+			}
+		} 
+		catch(Exception ex)
+		{
+			Console.WriteLine(ex.Message);
+		}
+	}
 
 	@* component lifecycle *@
 

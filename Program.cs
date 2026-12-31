@@ -24,7 +24,11 @@ if (!app.Environment.IsDevelopment())
 	app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
-app.UseHttpsRedirection();
+// The HTTP development profile has no HTTPS endpoint to redirect to.
+if (!app.Environment.IsDevelopment())
+{
+	app.UseHttpsRedirection();
+}
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
