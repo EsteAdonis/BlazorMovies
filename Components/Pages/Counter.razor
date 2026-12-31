@@ -1,5 +1,6 @@
 ﻿@page "/counter"
 @rendermode InteractiveServer
+@inject IJSRuntime JS
 
 @inject SingletonService singletonService
 @inject ScopeService scopeServiceService
@@ -19,12 +20,30 @@
 
 @code {
 	private int currentCount = 0;
+	private static int currentCountStatic = 0;
 
-	private void IncrementCount()
+	private async Task IncrementCount()
 	{
 		currentCount++;
+		currentCountStatic = currentCount;
+
 		singletonService.Value = currentCount;
 		scopeServiceService.Value = currentCount;
 		transientService.Value = currentCount;
+
+		try {
+			await JS.InvokeVoidAsync("getCurrentCount");
+		}
+		catch (Exception ex)
+		{
+			Console.WriteLine(ex.Message);
+		}
 	}
+
+	[JSInvokable]
+	public static Task<int> GetCurrentCount()
+	{
+		return Task.FromResult(currentCountStatic);
+	}
+
 }
